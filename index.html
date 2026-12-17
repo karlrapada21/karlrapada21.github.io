@@ -3,36 +3,201 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#8fd0cf" />
-    <title>Rapada Isle — Karl Lynuz B. Rapada</title>
+    <meta name="theme-color" content="#2f5d55" />
+    <title>Mosslight Isle — Karl Rapada's cozy 3D résumé</title>
     <meta
       name="description"
-      content="A cozy 3D island portfolio for Karl Lynuz B. Rapada, Software Developer. Roam the island, cross the river, and press E at the exhibits to read the resume."
+      content="Mosslight Isle is a cozy, Ghibli-hearted 3D island portfolio for Karl Lynuz B. Rapada. Wander past a cottage, cross Willow Bridge, and press E at six storybook podiums to read his résumé."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='52' r='44' fill='%238fd0cf'/%3E%3Cpath d='M20 62 Q50 30 80 62 Q50 82 20 62Z' fill='%238fc86e'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23f4e8cf'/%3E%3Cpath d='M24 36c0-9 1-15 9-20-1 10-3 15-9 20z' fill='%235d8f57'/%3E%3Cpath d='M24 36c0-7-1-11-8-15 1 8 3 12 8 15z' fill='%2386b263'/%3E%3C/svg%3E"
     />
   </head>
   <body>
     <div id="app">
-      <canvas id="scene" aria-label="An animated 3D island world"></canvas>
-      <div id="ui"></div>
-    </div>
+      <canvas id="scene" aria-label="A cozy 3D island world — walk with WASD, interact with E" tabindex="-1"></canvas>
 
-    <noscript>
-      <div style="padding:2rem;font-family:sans-serif">
-        This island needs JavaScript to grow. Please enable it to view the portfolio.
+      <div id="loading" class="loading">
+        <div class="loading-inner">
+          <span class="leaf-spinner" aria-hidden="true"></span>
+          <p>Waking up the island…</p>
+        </div>
       </div>
-    </noscript>
 
+      <!-- ============ title screen ============ -->
+      <section id="startScreen" class="start-screen" aria-label="Welcome to Mosslight Isle">
+        <div class="start-scrim"></div>
+        <header class="start-top">
+          <div class="brand">
+            <svg class="brand-svg" viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" fill="#f4e8cf" />
+              <path d="M24 36c0-9 1-15 9-20-1 10-3 15-9 20z" fill="#5d8f57" />
+              <path d="M24 36c0-7-1-11-8-15 1 8 3 12 8 15z" fill="#86b263" />
+              <path d="M24 36V22" stroke="#3f6948" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+            <span class="brand-name">Mosslight Isle</span>
+          </div>
+          <span class="start-badge">Interactive résumé · 3D</span>
+        </header>
+
+        <div class="start-content">
+          <p class="eyebrow">A cozy little corner of the internet</p>
+          <h1 class="start-title">Mosslight <em>Isle</em></h1>
+          <p class="start-lede">
+            Wander a hand-built island where Karl’s story grows. Cross Willow Bridge, find six
+            storybook podiums, and press <b>E</b> to read his résumé.
+          </p>
+          <div class="start-actions">
+            <button id="startBtn" class="btn btn-gold btn-xl" type="button">
+              <span>Begin your stroll</span>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path fill="currentColor" d="M5 12h11.2l-4.6-4.6L13 6l6 6-6 6-1.4-1.4 4.6-4.6H5z" />
+              </svg>
+            </button>
+            <a class="btn btn-ghost-light" href="assets/Karl-Rapada-Resume.pdf" target="_blank" rel="noopener">
+              Open the PDF résumé
+            </a>
+          </div>
+          <ul class="start-tips">
+            <li><kbd>W A S D</kbd><span>wander</span></li>
+            <li><kbd>E</kbd><span>read podiums</span></li>
+            <li><kbd>Drag</kbd><span>look around</span></li>
+          </ul>
+        </div>
+
+        <footer class="start-foot">
+          <div class="now-playing">
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Island radio · <b id="startTrack">—</b></span>
+          </div>
+          <span class="start-credit">Résumé of Karl Lynuz B. Rapada · built with three.js</span>
+        </footer>
+      </section>
+
+      <!-- ============ in-game HUD ============ -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-left">
+          <div class="hud-brand card">
+            <svg class="brand-svg" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" fill="#e8f0da" />
+              <path d="M24 36c0-9 1-15 9-20-1 10-3 15-9 20z" fill="#5d8f57" />
+              <path d="M24 36c0-7-1-11-8-15 1 8 3 12 8 15z" fill="#86b263" />
+            </svg>
+            <div>
+              <strong>Mosslight Isle</strong>
+              <small>Karl’s interactive résumé</small>
+            </div>
+          </div>
+          <div class="objective card">
+            <span class="objective-dot" aria-hidden="true"></span>
+            <span id="objectiveText">Cross Willow Bridge to find the story podiums</span>
+          </div>
+          <div class="help-card card hidden" id="helpCard">
+            <h4>How to wander</h4>
+            <ul>
+              <li><kbd>W A S D</kbd> / <kbd>arrows</kbd><span>walk</span></li>
+              <li><kbd>Shift</kbd><span>jog</span></li>
+              <li><kbd>E</kbd><span>read a podium / knock</span></li>
+              <li><kbd>Drag</kbd><span>orbit the camera</span></li>
+              <li><kbd>Scroll</kbd><span>zoom</span></li>
+              <li><kbd>R</kbd><span>reset the view</span></li>
+              <li><kbd>Esc</kbd><span>close an exhibit</span></li>
+              <li><kbd>M</kbd><span>mute island radio</span></li>
+              <li><kbd>H</kbd><span>toggle this card</span></li>
+            </ul>
+            <p>Cross the bridge, read all six story podiums, and say hello at the cottage.</p>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-clock card">
+            <span id="clockTime">3:00 PM</span>
+            <span class="clock-sep" aria-hidden="true"></span>
+            <span class="track-tag">♪ <b id="trackLabel">3 PM</b> mix</span>
+          </div>
+          <div class="map-card card">
+            <canvas id="minimap" width="360" height="360" aria-label="Island map"></canvas>
+            <div class="map-meta">
+              <span id="regionLabel">North Bank</span>
+              <span id="exhibitCount">0 / 6 read</span>
+            </div>
+          </div>
+          <div class="hud-buttons">
+            <a class="icon-btn" id="pdfBtn" href="assets/Karl-Rapada-Resume.pdf" target="_blank" rel="noopener" title="Open résumé PDF" aria-label="Open résumé PDF">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M6 2h8l5 5v15H6V2zm7 1.8V8h4.2L13 3.8zM8.5 12h7v1.6h-7V12zm0 3.4h7V17h-7v-1.6z" /></svg>
+            </a>
+            <button class="icon-btn" id="helpBtn" type="button" title="Controls (H)" aria-label="Controls">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm1.1 15.6h-2.2v-2.2h2.2v2.2zm1.7-6.4l-1 1c-.6.6-.9 1.1-.9 2h-2.1v-.5c0-1 .4-1.9 1.1-2.6l1.3-1.3c.4-.4.7-.9.7-1.5A1.9 1.9 0 0012 6.4a1.9 1.9 0 00-1.9 1.9H8a4 4 0 118 0c0 1.1-.5 2-1.2 2.9z" /></svg>
+            </button>
+            <button class="icon-btn" id="muteBtn" type="button" title="Mute (M)" aria-label="Mute island radio">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.2 3a4.2 4.2 0 00-2.2-3.7v7.4a4.2 4.2 0 002.2-3.7zM14 3.4v2.1a6.7 6.7 0 010 13v2.1a8.7 8.7 0 000-17.2z" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hud-hint card" id="desktopHint">
+          <span><kbd>WASD</kbd> wander</span><span><kbd>Shift</kbd> jog</span><span><kbd>Drag</kbd> look</span><span><kbd>Scroll</kbd> zoom</span><span><kbd>R</kbd> reset view</span>
+        </div>
+
+        <div class="prompt hidden" id="prompt" role="status">
+          <span class="prompt-key">E</span>
+          <span class="prompt-copy">
+            <b id="promptTitle">The Villager</b>
+            <small id="promptSub">Read this exhibit</small>
+          </span>
+        </div>
+
+        <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+        <div class="touch-ui" id="touchUi">
+          <div class="dpad" id="dpad">
+            <button class="pad-btn up" data-dir="up" type="button" aria-label="Walk forward">▲</button>
+            <button class="pad-btn left" data-dir="left" type="button" aria-label="Walk left">◀</button>
+            <button class="pad-btn right" data-dir="right" type="button" aria-label="Walk right">▶</button>
+            <button class="pad-btn down" data-dir="down" type="button" aria-label="Walk back">▼</button>
+          </div>
+          <button class="pad-act" id="padInteract" type="button" aria-label="Interact">E</button>
+        </div>
+      </div>
+
+      <!-- ============ exhibit overlay ============ -->
+      <div id="overlay" class="overlay hidden" aria-hidden="true">
+        <div class="overlay-scrim" id="overlayScrim"></div>
+        <article class="exhibit" id="exhibit" role="dialog" aria-modal="true" aria-labelledby="exTitle" tabindex="-1">
+          <header class="exhibit-head">
+            <div class="exhibit-stamp" id="exStamp" aria-hidden="true"></div>
+            <div class="exhibit-heading">
+              <p class="exhibit-kicker" id="exKicker">Exhibit</p>
+              <h2 id="exTitle">Title</h2>
+            </div>
+            <div class="exhibit-head-actions">
+              <a class="btn btn-small btn-cream" id="exPdf" href="assets/Karl-Rapada-Resume.pdf" target="_blank" rel="noopener">Résumé PDF ↗</a>
+              <button class="exhibit-close" id="exClose" type="button" aria-label="Close exhibit">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z" /></svg>
+              </button>
+            </div>
+          </header>
+          <div class="exhibit-body" id="exBody" tabindex="0"></div>
+          <footer class="exhibit-foot">
+            <button class="foot-btn" id="exPrev" type="button">← Previous</button>
+            <div class="exhibit-dots" id="exDots"></div>
+            <button class="foot-btn" id="exNext" type="button">Next →</button>
+          </footer>
+        </article>
+      </div>
+
+      <noscript>
+        <div style="padding: 2rem; font-family: sans-serif">Mosslight Isle needs JavaScript to grow. Please enable it to view the portfolio.</div>
+      </noscript>
+    </div>
     <script type="module" src="js/main.js"></script>
   </body>
 </html>

@@ -1,6 +1,6 @@
 /* ============================================================
-   Resume content — sourced verbatim from Karl-Rapada-Resume.pdf
-   (assets/Karl-Rapada-Resume.pdf). Edit here to update the game.
+   Resume content — sourced from Karl-Rapada-Resume.pdf
+   (assets/Karl-Rapada-Resume.pdf). Edit here to update the island.
    ============================================================ */
 
 export const PROFILE = {
@@ -124,12 +124,63 @@ export const CERTIFICATES = [
   'Comptia A+',
 ];
 
-/* Podium exhibits, in walking order after the bridge. */
-export const PODIUMS = [
-  { id: 'who', label: 'The Villager', hint: 'About Karl', icon: 'leaf' },
-  { id: 'skills', label: 'Inventory', hint: 'Skills', icon: 'gem' },
-  { id: 'experience', label: 'The Journal', hint: 'Experience', icon: 'book' },
-  { id: 'projects', label: 'Project Stands', hint: 'Projects', icon: 'star' },
-  { id: 'education', label: 'The Study', hint: 'Education', icon: 'cap' },
-  { id: 'contact', label: 'Wish Board', hint: 'Contact & Certificates', icon: 'mail' },
+/* The six story podiums on the plaza, in clockwise walking order from the bridge. */
+export const EXHIBITS = [
+  {
+    id: 'who',
+    label: 'The Villager',
+    hint: 'About Karl',
+    kicker: 'Exhibit 01 · About Karl',
+    icon: 'hat',
+    accent: '#4f8a4c',
+    accentSoft: '#e3f0dc',
+  },
+  {
+    id: 'skills',
+    label: 'The Satchel',
+    hint: 'Skills & tools',
+    kicker: 'Exhibit 02 · Skills & Tools',
+    icon: 'bag',
+    accent: '#c4822b',
+    accentSoft: '#f9ead1',
+  },
+  {
+    id: 'experience',
+    label: 'The Journal',
+    hint: 'Experience',
+    kicker: 'Exhibit 03 · Experience',
+    icon: 'book',
+    accent: '#3d7fa3',
+    accentSoft: '#dfeef6',
+  },
+  {
+    id: 'projects',
+    label: 'The Workshop',
+    hint: 'Projects',
+    kicker: 'Exhibit 04 · Projects',
+    icon: 'plane',
+    accent: '#d55d48',
+    accentSoft: '#f9e1da',
+  },
+  {
+    id: 'education',
+    label: 'The Study',
+    hint: 'Education & capstone',
+    kicker: 'Exhibit 05 · Education',
+    icon: 'cap',
+    accent: '#7360b2',
+    accentSoft: '#eae4f7',
+  },
+  {
+    id: 'contact',
+    label: 'The Mailbox',
+    hint: 'Contact & certificates',
+    kicker: 'Exhibit 06 · Contact & Certificates',
+    icon: 'mail',
+    accent: '#bd597a',
+    accentSoft: '#f8e1ea',
+  },
 ];
+
+export const EXHIBIT_IDS = EXHIBITS.map((e) => e.id);
+
