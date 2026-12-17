@@ -441,3 +441,90 @@ body.is-touch .prompt { bottom: 156px; }
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 .proj-link:hover { transform: translateX(2px); filter: brightness(0.97); }
+
+/* education */
+.edu-card { background: #fffdf6; border: 1.5px solid var(--line); border-radius: 20px; padding: 18px 20px; margin-bottom: 14px; }
+.edu-card h4 { margin: 0 0 3px; font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.15; }
+.edu-org { margin: 0 0 7px; color: var(--ink-2); font-weight: 600; font-size: 0.92rem; }
+.edu-date {
+  display: inline-flex; align-items: center; margin-bottom: 11px; padding: 4px 11px; border-radius: 999px;
+  background: var(--accent-soft); color: #3b574a; font-family: var(--font-body); font-weight: 700; font-size: 0.74rem;
+}
+.edu-card ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.capstone {
+  display: flex; gap: 15px; align-items: flex-start; padding: 18px 20px; border-radius: 20px;
+  background: linear-gradient(130deg, var(--accent-soft), #fffdf6 72%); border: 1.5px solid var(--line);
+}
+.capstone-icon {
+  flex: none; width: 48px; height: 48px; border-radius: 15px; background: var(--accent); color: #fff;
+  display: grid; place-items: center; box-shadow: 0 4px 0 rgba(40, 50, 40, 0.2);
+}
+.capstone-icon svg { width: 23px; height: 23px; }
+.capstone h4 { margin: 0 0 4px; font-family: var(--font-ui); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.capstone-title { font-family: var(--font-display); font-weight: 600; font-size: 1.18rem; margin: 0 0 6px; line-height: 1.28; }
+.capstone p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--ink-2); }
+
+/* contact */
+.contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+.contact-card {
+  display: flex; align-items: center; gap: 12px; padding: 13px 15px; background: #fffdf6; border: 1.5px solid var(--line);
+  border-radius: 18px; text-decoration: none; color: var(--ink); transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  min-width: 0;
+}
+.contact-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(30, 50, 40, 0.12); background: #fff; }
+.contact-icon { width: 42px; height: 42px; border-radius: 13px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+.contact-icon svg { width: 20px; height: 20px; }
+.contact-copy { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.contact-label { font-family: var(--font-ui); font-weight: 600; font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.contact-value { font-weight: 700; font-size: 0.9rem; color: var(--ink); overflow-wrap: anywhere; line-height: 1.32; }
+.ex-section-title { display: flex; align-items: center; gap: 10px; margin: 2px 0 11px; font-family: var(--font-display); font-weight: 600; font-size: 1.22rem; }
+.ex-section-title::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.cert-chips .chip { background: #fffdf6; border-color: rgba(70, 90, 70, 0.16); font-size: 0.84rem; padding: 7px 13px; }
+.cert-chips .chip::before { content: '✦'; color: var(--accent); font-size: 0.82em; margin-right: 1px; }
+.contact-cta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+
+/* cottage welcome */
+.home-grid { display: grid; grid-template-columns: 190px 1fr; gap: 24px; align-items: center; margin-bottom: 16px; }
+.home-grid .avatar-frame { padding-top: 12px; }
+.letter {
+  background: #fffdf6; border: 1.5px solid var(--line); border-radius: 18px; padding: 15px 18px;
+  font-size: 0.93rem; line-height: 1.68; color: var(--ink-2);
+}
+.letter strong { color: var(--ink); }
+.home-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+
+/* ---------------- responsive + accessibility ---------------- */
+:focus-visible { outline: 3px solid rgba(243, 199, 102, 0.9); outline-offset: 2px; }
+@media (max-width: 720px) {
+  .exhibit { max-height: 93dvh; border-radius: 22px; }
+  .exhibit-head { padding: 18px 16px 12px; gap: 11px; }
+  .exhibit-stamp { width: 46px; height: 46px; }
+  .exhibit-stamp svg { width: 24px; height: 24px; }
+  .exhibit-head-actions .btn-cream { display: none; }
+  .exhibit-close { width: 36px; height: 36px; }
+  .exhibit-body { padding: 16px 16px 20px; }
+  .exhibit-foot { padding: 10px 10px; gap: 6px; }
+  .foot-btn { min-width: 0; padding: 0.5em 0.82em; font-size: 0.78rem; }
+  .exhibit-dots { gap: 5px; margin: 0 2px; }
+  .ex-dot { width: 9px; height: 9px; }
+  .ex-hero { grid-template-columns: 1fr; gap: 15px; align-items: start; margin-bottom: 16px; }
+  .ex-hero .avatar-frame { width: 156px; margin: 0; padding: 6px 6px 0; border-radius: 20px; }
+  .info-grid, .ex-skills { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .home-grid { grid-template-columns: 1fr; }
+  .home-grid .avatar-frame { width: 142px; }
+  .timeline { padding-left: 22px; }
+  .t-card::before { left: -20px; }
+  .capstone { flex-direction: column; gap: 10px; }
+  .cta-row .btn-pill { padding: 0.65em 0.95em; font-size: 0.8rem; }
+}
+@media (max-height: 620px) and (min-width: 721px) {
+  .exhibit { max-height: 95vh; }
+  .exhibit-head { padding: 15px 24px 11px; }
+  .exhibit-body { padding: 15px 24px 18px; }
+  .ex-hero { margin-bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaf-spinner, .eq i, .objective-dot { animation: none; }
+  .overlay, .exhibit, .start-screen, #scene, .hud { transition-duration: 0.01s; }
+}
