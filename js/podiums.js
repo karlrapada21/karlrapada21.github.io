@@ -447,7 +447,7 @@ export function buildPodiums(ctx) {
     group.add(beam);
 
     const spinner = new THREE.Group();
-    spinner.position.y = 1.52;
+    spinner.position.y = 1.76;
     const iconMesh = buildIconBatch(spot.icon).build(iconMat, { cast: false, receive: false, name: `icon-${spot.id}` });
     iconMesh.position.y = iconOffsets[spot.icon] ?? 0;
     spinner.add(iconMesh);
@@ -482,7 +482,7 @@ export function buildPodiums(ctx) {
       p.boost = damp(p.boost, p.active ? 1 : 0, 6, dt);
       const ph = p.phase;
       const bob = Math.sin(t * (1.5 + p.boost * 0.8) + ph) * (0.1 + p.boost * 0.045);
-      p.spinner.position.y = 1.52 + bob;
+      p.spinner.position.y = 1.76 + bob;
       p.spinner.rotation.y = t * (0.55 + p.boost * 1.15) + ph;
       p.spinner.rotation.z = Math.sin(t * 0.7 + ph) * 0.08;
 

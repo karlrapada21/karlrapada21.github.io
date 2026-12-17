@@ -1,0 +1,13 @@
+critters.js <- ./core.js unused: TAU, rr, clamp, mulberry32
+critters.js <- ./world.js unused: riverHalf
+fx.js <- ./core.js unused: lerp
+game.js <- ./core.js unused: TAU
+game.js <- ./world.js unused: WINDMILL, islandEdge
+house.js <- ./core.js unused: pick
+landmarks.js <- ./core.js unused: rr, mulberry32
+podiums.js <- ./core.js unused: clamp, rr
+terrain.js <- ./core.js unused: valueNoise
+terrain.js <- ./world.js unused: HOUSE
+ui.js <- ./core.js unused: rr
+villager.js <- ./core.js unused: lerp
+lint: 12 import issue(s)

@@ -41,7 +41,7 @@ const CAM_HOUSE = {
   x1: HOUSE.x + 5.3,
   z0: HOUSE.z - 4.1,
   z1: HOUSE.z + 5.3,
-  top: HOUSE.y + 8.4,
+  top: HOUSE.y + 9.0,
 };
 
 export class Game {
@@ -65,7 +65,7 @@ export class Game {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.04;
+    this.renderer.toneMappingExposure = 1.08;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     /* ---------- scene & camera ---------- */
@@ -126,11 +126,9 @@ export class Game {
     const solid = new Batch();
     const foliage = new Batch();
 
-    console.log('[world] start');
     this.sky = buildSky(scene, this.uniforms);
-    console.log('[world] sky');
+    if (this.mobile) this.sky.lights.sun.shadow.mapSize.set(1024, 1024);
     buildTerrain(scene, this.uniforms);
-    console.log('[world] terrain');
 
     const ctx = {
       scene,
@@ -144,19 +142,12 @@ export class Game {
     };
 
     this.nature = buildNature(scene, ctx);
-    console.log('[world] nature');
     this.house = buildHouse(ctx);
-    console.log('[world] house');
     this.bridge = buildBridge(ctx);
-    console.log('[world] bridge');
     this.landmarks = buildLandmarks(ctx);
-    console.log('[world] landmarks');
     this.podiums = buildPodiums(ctx);
-    console.log('[world] podiums');
     this.fx = buildFx(scene);
-    console.log('[world] fx');
     this.critters = buildCritters(scene);
-    console.log('[world] critters');
 
     this.solidMesh = solid.build(this.solidMat, { name: 'island-solid' });
     this.solidMesh.castShadow = true;
@@ -167,7 +158,6 @@ export class Game {
     this.foliageMesh.castShadow = true;
     this.foliageMesh.receiveShadow = true;
     scene.add(this.foliageMesh);
-    console.log('[world] batches built');
 
     this.stats = {
       solidVerts: solid.vertexCount,
@@ -398,7 +388,7 @@ export class Game {
     requestAnimationFrame(tick);
   }
 
-  _frame(dt) {
+  _frame(dt, render = true) {
     this.time += dt;
     const t = this.time;
     this.uniforms.uTime.value = t;
@@ -416,6 +406,7 @@ export class Game {
     this.fx.update(dt, t, this.player);
 
     this._updateCamera(dt, t);
+    if (!render) return;
     this.ui.drawMinimap(this.player.x, this.player.z, this.player.yaw, t);
 
     this.renderer.render(this.scene, this.camera);
@@ -541,11 +532,11 @@ export class Game {
           ? 'Press E to knock on the cottage door'
           : `Press E to read “${this.near.label}”`;
     } else if (p.z < -2.5) {
-      obj = 'Follow the path south and cross Willow Bridge';
+      obj = 'Head south and cross Willow Bridge';
     } else if (p.z < 15.2) {
-      obj = 'Cross Willow Bridge to reach the podium plaza';
+      obj = 'Willow Bridge is ahead — the podium plaza waits beyond';
     } else {
-      obj = `Visit a glowing podium and press E · ${read} / 6 read`;
+      obj = `Press E at a glowing podium · ${read} of 6 read`;
     }
     this.ui.setObjective(obj);
 
@@ -651,9 +642,9 @@ export class Game {
     }
   }
 
-  /** advance the simulation manually (used by headless tests) */
-  step(dt = 0.016) {
-    this._frame(dt);
+  /** advance the simulation manually (used by headless tests; skips rendering by default) */
+  step(dt = 0.016, render = false) {
+    this._frame(dt, render);
   }
 
   getState() {

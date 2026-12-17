@@ -170,7 +170,8 @@ export async function launch({ url, width = 1440, height = 900, mobile = false, 
       }
     },
     async shot(out) {
-      const shot = await send('Page.captureScreenshot', { format: 'png' });
+      const jpeg = /\.jpe?g$/i.test(out);
+      const shot = await send('Page.captureScreenshot', jpeg ? { format: 'jpeg', quality: 84 } : { format: 'png' });
       fs.mkdirSync(path.dirname(out), { recursive: true });
       fs.writeFileSync(out, Buffer.from(shot.data, 'base64'));
       return out;

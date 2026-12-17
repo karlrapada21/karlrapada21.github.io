@@ -17,20 +17,20 @@ try {
   await waitReady(page, 150000);
   P('ready errors=' + page.errors.length);
   await sleep(1400);
-  await page.shot(`${outDir}/tour-title.png`);
+  await page.shot(`${outDir}/tour-title.jpg`);
   P('title shot');
 
   await clickStart(page);
   await sleep(800);
   await page.evaluate(`(() => { window.__isle.snapCamera(); return true; })()`);
   await sleep(1400);
-  await page.shot(`${outDir}/tour-play.png`);
+  await page.shot(`${outDir}/tour-play.jpg`);
   P('play shot ' + JSON.stringify(await page.evaluate(`window.__isle.getState()`)));
 
   const goto = async (name, x, z, yaw = 0, extra = '') => {
     await page.evaluate(`(() => { const g = window.__isle; g.teleport(${x}, ${z}, ${yaw}, true); for (let i = 0; i < 30; i++) g.step(0.016); ${extra}; return true; })()`);
     await sleep(1300);
-    await page.shot(`${outDir}/tour-${name}.png`);
+    await page.shot(`${outDir}/tour-${name}.jpg`);
     P(name + ' ' + JSON.stringify(await page.evaluate(`window.__isle.getState()`)));
   };
 
@@ -41,13 +41,13 @@ try {
   // home + exhibits
   await page.evaluate(`(() => { const g = window.__isle; g.teleport(-1.6, -23.9, Math.PI, true); for (let i = 0; i < 25; i++) g.step(0.016); g._lastInteractAt = 0; g.tryInteract(); return g.getState(); })()`);
   await sleep(900);
-  await page.shot(`${outDir}/tour-home.png`);
+  await page.shot(`${outDir}/tour-home.jpg`);
   P('home overlay ' + JSON.stringify(await page.evaluate(`window.__isle.getState()`)));
 
   const exhibitShot = async (id) => {
     await page.evaluate(`(() => { window.__ui.openExhibit(${JSON.stringify(id)}); return true; })()`);
     await sleep(800);
-    await page.shot(`${outDir}/tour-${id}.png`);
+    await page.shot(`${outDir}/tour-${id}.jpg`);
     P('overlay ' + id + ' title=' + (await page.evaluate(`document.getElementById('exTitle').textContent`)));
   };
   for (const id of ['who', 'skills', 'experience', 'projects', 'education', 'contact']) await exhibitShot(id);

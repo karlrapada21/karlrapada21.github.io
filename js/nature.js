@@ -49,10 +49,10 @@ function addOak(ctx, x, z, scale, rand, opts = {}) {
 
   const palette = sakura
     ? pick(rand, [
-        [0xd986a8, 0xffd0e1],
-        [0xdd8bae, 0xffd9e6],
-        [0xd17ea2, 0xffc4d9],
-        [0xe394b4, 0xffe2ec],
+        [0xe27a9e, 0xffc3d5],
+        [0xe986a7, 0xffcddc],
+        [0xdd7599, 0xffb7ce],
+        [0xec8fae, 0xffd8e3],
       ])
     : pick(rand, [
         [0x46743c, 0x85b25c],
@@ -82,7 +82,7 @@ function addOak(ctx, x, z, scale, rand, opts = {}) {
     const [ox, oy, oz, r0] = blobs[i];
     const r = r0 * scale * rr(rand, 0.92, 1.08);
     const topHex =
-      i === 3 ? (sakura ? 0xffe9f1 : 0xaacb6c) : palette[1];
+      i === 3 ? (sakura ? 0xffdbe8 : 0xaacb6c) : palette[1];
     foliage.ico(1, 1, 0xffffff, x + ox * scale, y + oy * scale, z + oz * scale, {
       sx: r,
       sy: r * 0.82,
@@ -495,11 +495,11 @@ export function buildNature(scene, ctx) {
   addTree('pine', HOUSE.x + 5.6, HOUSE.z - 5.6, 0.95);
 
   /* blossoming ring around the plaza (gaps at the north entry and south trail) */
-  const ringAngles = [-135, -105, -55, -25, 18, 48, 132, 162];
+  const ringAngles = [-55, -25, 8, 42, 128, 156, 180, 208];
   ringAngles.forEach((deg, i) => {
     const a = (deg * Math.PI) / 180;
-    const R = 12.7 + (i % 2) * 0.5;
-    addTree('sakura', PLAZA.x + Math.cos(a) * R, PLAZA.z + Math.sin(a) * R, rr(rand, 0.88, 1.04));
+    const R = 13.0 + (i % 2) * 0.45;
+    addTree('sakura', PLAZA.x + Math.cos(a) * R, PLAZA.z + Math.sin(a) * R, rr(rand, 0.84, 0.98));
   });
 
   /* scattered woodland */

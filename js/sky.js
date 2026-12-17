@@ -4,7 +4,7 @@
    ============================================================ */
 
 import * as THREE from './vendor/three.module.min.js';
-import { Batch, addBeam, makeSolidMaterial, makeSmoothMaterial } from './build.js';
+import { Batch, addBeam, makeSolidMaterial } from './build.js';
 import { TAU, mulberry32, rr, clamp, smoothstep } from './core.js';
 
 /* ---------------- sky dome ---------------- */
@@ -21,6 +21,7 @@ function createSkyDome(scene) {
     side: THREE.BackSide,
     depthWrite: false,
     fog: false,
+    toneMapped: false,
     vertexShader: /* glsl */ `
       varying vec3 vDir;
       void main() {
@@ -312,10 +313,10 @@ function createBalloon(scene) {
 /* ---------------- lighting ---------------- */
 
 function createLights(scene) {
-  const hemi = new THREE.HemisphereLight(0xd7efff, 0x6d8a52, 1.15);
+  const hemi = new THREE.HemisphereLight(0xd7efff, 0x6d8a52, 1.28);
   scene.add(hemi);
 
-  const sun = new THREE.DirectionalLight(0xfff0d4, 2.75);
+  const sun = new THREE.DirectionalLight(0xfff0d4, 2.85);
   sun.position.set(-30, 46, 30);
   sun.target.position.set(0, 0.5, 4);
   sun.castShadow = true;

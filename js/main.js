@@ -6,10 +6,7 @@ import { Game } from './game.js';
 import { UI } from './ui.js';
 import { EXHIBITS } from './data.js';
 
-console.log('[main] module loaded');
-
 async function boot() {
-  console.log('[main] boot');
   const app = document.getElementById('app');
   const canvas = document.getElementById('scene');
   if (!app || !canvas) return;
@@ -19,12 +16,9 @@ async function boot() {
     if (document.fonts && document.fonts.ready) {
       await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
     }
-    console.log('[main] fonts settled');
 
     const ui = new UI();
-    console.log('[boot] ui ready');
     const game = new Game(canvas, ui);
-    console.log('[boot] game constructed');
     window.__isle = game;
     window.__ui = ui;
 

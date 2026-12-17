@@ -1,0 +1,50 @@
+booted
+PASS  title screen booted cleanly
+PASS  eight interactables registered  :: 8
+PASS  collision world populated  :: 122
+PASS  draw calls reasonable  :: 80
+PASS  24 hourly soundtrack files resolve  :: []
+PASS  soundtrack labels map correctly
+PASS  start button starts the game
+PASS  HUD becomes visible
+PASS  title screen is removed
+PASS  island radio is playing  :: {"muted":false,"label":"3 PM","playing":true}
+PASS  podium who: prompt detects it  :: who
+PASS  podium who: E opens exhibit  :: The Villager
+PASS  podium who: resume content present
+PASS  podium skills: prompt detects it  :: skills
+PASS  podium skills: E opens exhibit  :: The Satchel
+PASS  podium skills: resume content present
+PASS  podium experience: prompt detects it  :: experience
+PASS  podium experience: E opens exhibit  :: The Journal
+PASS  podium experience: resume content present
+PASS  podium projects: prompt detects it  :: projects
+PASS  podium projects: E opens exhibit  :: The Workshop
+PASS  podium projects: resume content present
+PASS  podium education: prompt detects it  :: education
+PASS  podium education: E opens exhibit  :: The Study
+PASS  podium education: resume content present
+PASS  podium contact: prompt detects it  :: contact
+PASS  podium contact: E opens exhibit  :: The Mailbox
+PASS  podium contact: resume content present
+PASS  all six exhibits tracked as read  :: ["who","skills","experience","projects","education","contact"]
+PASS  counter reads 6 / 6  :: 6 / 6 read
+PASS  completion toast celebrates all six exhibits  :: ✦ All six exhibits read! Thanks for wandering Mosslight Isle — the cottage door is always open.
+PASS  keyboard E opens the nearby exhibit  :: {"open":true,"id":"who"}
+PASS  ArrowRight pages to the next exhibit  :: {"open":true,"id":"skills"}
+PASS  Escape closes the overlay  :: {"open":false,"hidden":true}
+PASS  cottage door is interactable  :: Welcome to Mosslight Isle
+PASS  welcome panel invites you in
+PASS  mailbox opens the contact exhibit  :: {"near":"contact","ok":true,"id":"contact"}
+PASS  W walks forward (+Z)  :: -6.18
+PASS  bridge deck elevates the player  :: 2.15
+PASS  player can cross Willow Bridge on foot  :: {"x":0,"z":9.63,"y":1.03,"yaw":0}
+PASS  river blocks walking into the water  :: -4.11
+PASS  player can still roam sideways along the bank  :: -5.45
+PASS  dot navigation jumps between exhibits  :: contact
+PASS  Next on last exhibit stays safely on it
+PASS  no desktop console errors
+PASS  deep link boots straight onto the island  :: {"started":true,"startGone":true}
+PASS  deep link opens the requested exhibit  :: The Workshop
+PASS  deep link console is clean
+RESULT ALL PASS

@@ -354,7 +354,7 @@ export function buildBridge(ctx) {
   buildBridgeStructure(ctx);
   buildBridgeRailings(ctx, ctx.scene);
 
-  addSignPost(ctx, 2.65, -6.55, 'Willow Bridge', 'to the podium plaza', 2.0, 0.9, 1.55);
+  addSignPost(ctx, -2.7, -6.6, 'Willow Bridge', 'to the podium plaza', 2.0, 0.9, 1.55);
   addSignPost(ctx, -2.6, 7.4, 'Podium Plaza', 'six stories · press E', 2.0, 0.9, 1.55);
 
   const wheel = buildWaterwheel(ctx);
