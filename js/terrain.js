@@ -174,14 +174,14 @@ function createRiver(scene, uniforms) {
     depthWrite: false,
     fog: true,
     side: THREE.DoubleSide,
-    uniforms: {
+    uniforms: Object.assign(THREE.UniformsUtils.clone(THREE.UniformsLib.fog), {
       uTime: uniforms.uTime,
       uDeep: { value: new THREE.Color(0x1c7c92) },
       uMid: { value: new THREE.Color(0x3faeb0) },
       uLight: { value: new THREE.Color(0x9fe7dc) },
       uFoam: { value: new THREE.Color(0xfff8ea) },
       uWarm: { value: new THREE.Color(0xfff0bb) },
-    },
+    }),
     vertexShader: /* glsl */ `
       uniform float uTime;
       varying vec2 vUv;

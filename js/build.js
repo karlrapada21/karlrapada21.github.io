@@ -237,17 +237,26 @@ export function makeGlowTexture(stops, size = 128) {
   });
 }
 
-/** a plain textured quad that keeps its painted colours crisp */
+/**
+ * A painted, two-sided sign board. Returns a Group with a front mesh and a
+ * mirrored copy on the back, so text reads correctly from either side.
+ */
 export function makeBoardMesh(texture, width, height) {
   const geo = new THREE.PlaneGeometry(width, height);
   const mat = new THREE.MeshBasicMaterial({
     map: texture,
     transparent: true,
     alphaTest: 0.04,
-    side: THREE.DoubleSide,
+    side: THREE.FrontSide,
     toneMapped: false,
   });
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.renderOrder = 2;
-  return mesh;
+  const group = new THREE.Group();
+  const front = new THREE.Mesh(geo, mat);
+  front.renderOrder = 2;
+  const back = new THREE.Mesh(geo, mat);
+  back.position.z = -0.006;
+  back.rotation.y = Math.PI;
+  back.renderOrder = 2;
+  group.add(front, back);
+  return group;
 }

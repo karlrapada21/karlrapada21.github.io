@@ -1,0 +1,24 @@
+launching
+launched, navigating; waiting for first frame
+CONSOLE [log] [main] module loaded
+CONSOLE [log] [main] boot
+CONSOLE [log] [main] fonts settled
+CONSOLE [log] [boot] ui ready
+CONSOLE [log] [world] start
+CONSOLE [log] [world] sky
+CONSOLE [log] [world] terrain
+CONSOLE [log] [world] nature
+CONSOLE [log] [world] house
+CONSOLE [log] [world] bridge
+CONSOLE [log] [world] landmarks
+CONSOLE [log] [world] podiums
+CONSOLE [log] [world] fx
+CONSOLE [log] [world] critters
+CONSOLE [log] [world] batches built
+CONSOLE [log] [boot] game constructed
+ready; errors=[]
+clicked start
+shooting play
+state {"booted":true,"started":true,"overlayOpen":false,"currentId":null,"player":{"x":-0.7,"z":-11.8,"y":1.06,"yaw":0},"cam":{"x":0.2,"y":9.2,"z":-21.1,"fov":47.9},"near":null,"visited":[],"calls":78,"tris":206707,"stats":{"solidVerts":39009,"foliageVerts":227700,"colliders":125,"interactables":8},"audio":{"muted":false,"label":"3 PM","playing":true}}
+no console errors
+done

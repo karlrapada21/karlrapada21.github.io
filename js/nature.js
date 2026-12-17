@@ -5,7 +5,7 @@
 
 import * as THREE from './vendor/three.module.min.js';
 import { Batch, addBeam, makeCanvasTexture } from './build.js';
-import { TAU, clamp, rr, pick, mulberry32, distToPaths } from './core.js';
+import { TAU, clamp, rr, pick, mulberry32 } from './core.js';
 import {
   ISLAND,
   PLAZA,
@@ -18,6 +18,7 @@ import {
   riverHalf,
   terrainHeight,
   islandEdge,
+  distToPaths,
 } from './world.js';
 
 const _pc = new THREE.Color();

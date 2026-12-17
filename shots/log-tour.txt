@@ -1,0 +1,16 @@
+ready errors=0
+title shot
+play shot {"booted":true,"started":true,"overlayOpen":false,"currentId":null,"player":{"x":-0.7,"z":-11.8,"y":1.06,"yaw":0},"cam":{"x":-0.7,"y":9.7,"z":-23.7,"fov":50},"near":null,"visited":[],"calls":180,"tris":222444,"stats":{"solidVerts":39009,"foliageVerts":227700,"colliders":125,"interactables":8},"audio":{"muted":false,"label":"3 PM","playing":true}}
+bridge {"booted":true,"started":true,"overlayOpen":false,"currentId":null,"player":{"x":0,"z":-7.2,"y":1.2,"yaw":0},"cam":{"x":0,"y":9.8,"z":-21.1,"fov":50},"near":null,"visited":[],"calls":176,"tris":217972,"stats":{"solidVerts":39009,"foliageVerts":227700,"colliders":125,"interactables":8},"audio":{"muted":false,"label":"3 PM","playing":true}}
+plaza {"booted":true,"started":true,"overlayOpen":false,"currentId":null,"player":{"x":0.6,"z":19.2,"y":1.14,"yaw":0},"cam":{"x":0.6,"y":9.7,"z":5.3,"fov":50},"near":null,"visited":[],"calls":114,"tris":208588,"stats":{"solidVerts":39009,"foliageVerts":227700,"colliders":125,"interactables":8},"audio":{"muted":false,"label":"3 PM","playing":true}}
+south {"booted":true,"started":true,"overlayOpen":false,"currentId":null,"player":{"x":0.6,"z":36.5,"y":1.1,"yaw":0},"cam":{"x":0.6,"y":9.7,"z":22.6,"fov":50},"near":null,"visited":[],"calls":61,"tris":200992,"stats":{"solidVerts":39009,"foliageVerts":227700,"colliders":125,"interactables":8},"audio":{"muted":false,"label":"3 PM","playing":true}}
+home overlay {"booted":true,"started":true,"overlayOpen":true,"currentId":"home","player":{"x":-1.6,"z":-23.9,"y":1.87,"yaw":3.14},"cam":{"x":-1.6,"y":10.5,"z":-37.8,"fov":50},"near":null,"visited":[],"calls":219,"tris":224780,"stats":{"solidVerts":39009,"foliageVerts":227700,"colliders":125,"interactables":8},"audio":{"muted":false,"label":"3 PM","playing":true}}
+overlay who title=The Villager
+overlay skills title=The Satchel
+overlay experience title=The Journal
+overlay projects title=The Workshop
+overlay education title=The Study
+overlay contact title=The Mailbox
+errors []
+logs [log:warning] [.WebGL-0x689c0063b200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels | [log:warning] [.WebGL-0x689c0063b200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels | [log:warning] [.WebGL-0x689c0063b200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels | [log:warning] [.WebGL-0x689c0063b200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+done

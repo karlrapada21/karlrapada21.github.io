@@ -11,9 +11,9 @@ import { TAU, mulberry32, rr, clamp, smoothstep } from './core.js';
 
 function createSkyDome(scene) {
   const uniforms = {
-    uTop: { value: new THREE.Color(0x4b9fd6) },
-    uMid: { value: new THREE.Color(0x99d6e2) },
-    uHorizon: { value: new THREE.Color(0xffe9c7) },
+    uTop: { value: new THREE.Color(0x52b1e2) },
+    uMid: { value: new THREE.Color(0x9adce9) },
+    uHorizon: { value: new THREE.Color(0xfff0d4) },
     uSunDir: { value: new THREE.Vector3(-0.42, 0.66, 0.52).normalize() },
   };
   const mat = new THREE.ShaderMaterial({
@@ -64,14 +64,14 @@ function createOcean(scene, uniforms) {
 
   const mat = new THREE.ShaderMaterial({
     fog: true,
-    uniforms: {
+    uniforms: Object.assign(THREE.UniformsUtils.clone(THREE.UniformsLib.fog), {
       uTime: uniforms.uTime,
       uDeep: { value: new THREE.Color(0x1c6d97) },
       uMid: { value: new THREE.Color(0x2e93ab) },
       uShallow: { value: new THREE.Color(0x74d2c2) },
       uFoam: { value: new THREE.Color(0xfff7e6) },
       uWarm: { value: new THREE.Color(0xffedb8) },
-    },
+    }),
     vertexShader: /* glsl */ `
       uniform float uTime;
       varying vec2 vXZ;
@@ -176,22 +176,22 @@ function createOcean(scene, uniforms) {
 function createClouds(scene) {
   const batch = new Batch();
   const rand = mulberry32(20240711);
-  const cLow = new THREE.Color(0xbcd6e2);
-  const cHigh = new THREE.Color(0xfffbf0);
-  const cloudPaint = (lx, ly) => cLow.clone().lerp(cHigh, clamp(ly * 0.5 + 0.58, 0, 1));
+  const cLow = new THREE.Color(0xbcd9e8);
+  const cHigh = new THREE.Color(0xfffdf6);
+  const cloudPaint = (lx, ly) => cLow.clone().lerp(cHigh, clamp(ly * 0.5 + 0.56, 0, 1));
 
   const clusters = [
-    [-28, 34, -78, 1.85],
-    [22, 41, -94, 2.1],
-    [62, 30, -66, 1.45],
-    [-64, 29, -64, 1.35],
-    [2, 49, -122, 2.35],
-    [56, 31, 22, 1.55],
-    [-58, 30, 34, 1.5],
-    [28, 42, 74, 1.75],
-    [-30, 36, 92, 1.6],
-    [84, 35, -24, 1.7],
-    [-90, 34, -12, 1.5],
+    [-36, 36, -98, 1.38],
+    [26, 43, -108, 1.55],
+    [70, 34, -86, 1.05],
+    [-72, 33, -86, 0.98],
+    [6, 51, -134, 1.65],
+    [58, 31, 22, 1.25],
+    [-62, 31, 36, 1.2],
+    [30, 43, 78, 1.4],
+    [-32, 37, 96, 1.3],
+    [86, 36, -24, 1.35],
+    [-94, 35, -12, 1.2],
   ];
 
   for (const [cx, cy, cz, s] of clusters) {
@@ -218,7 +218,8 @@ function createClouds(scene) {
     });
   }
 
-  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, flatShading: false });
+  /* unlit vertex-coloured puffs: stay bright and storybook-soft from every angle */
+  const mat = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
   const mesh = batch.build(mat, { cast: false, receive: false, name: 'clouds' });
   mesh.renderOrder = -1;
   scene.add(mesh);
@@ -284,7 +285,7 @@ function createBalloon(scene) {
       const idx = Math.floor(ang * 12) % palette.length;
       const c = palette[idx].clone();
       const light = clamp((ly / 3.2 + 1) * 0.5, 0, 1);
-      c.lerp(shadeCol, (1 - light) * 0.28);
+      c.lerp(shadeCol, (1 - light) * 0.16);
       return c;
     },
   });
@@ -298,7 +299,11 @@ function createBalloon(scene) {
     batch.ico(0.24, 0, 0xc98d57, x * 0.8, -5.1, z * 0.8);
   }
 
-  const mesh = batch.build(makeSmoothMaterial({ roughness: 0.95 }), { cast: false, receive: false, name: 'balloon' });
+  const mesh = batch.build(new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }), {
+    cast: false,
+    receive: false,
+    name: 'balloon',
+  });
   group.add(mesh);
   scene.add(group);
   return group;

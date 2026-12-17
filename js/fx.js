@@ -322,7 +322,6 @@ function createRipples(scene) {
         r.mesh.scale.setScalar(s);
         r.mat.opacity = Math.sin(Math.PI * k) * 0.5;
         r.mesh.position.y = RIVER_Y + 0.055 + Math.sin(t * 2.0 + r.x) * 0.012;
-        r.mat.rotation.y = 0; /* keep flat ring; scaling animates it */
       }
     },
   };
