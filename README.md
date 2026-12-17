@@ -139,7 +139,7 @@ tools/                  dev-only headless-Chrome test helpers (not needed by the
 - **World units**: one unit is a metre. **+Z is forward** (the default camera looks toward +Z), so `W` walks toward the bridge/plaza, and the minimap is drawn with +Z up and +X left to match the view. `js/world.js` exports `terrainHeight()`, `groundHeight()`, `islandEdge()`, `riverZ()`, `riverHalf()`, `PODIUM_SPOTS` and `canStandAt()`.
 - **Terrain**: a single `0.55 m` grid heightfield (~56k triangles) with a carved river channel, flattened cottage terrace, flattened plaza, windmill knoll, level bridge landings and an organic coastline. Colours are painted per-vertex from height, coast distance, river proximity, and noise.
 - **Water**: the ocean and river are separate custom `ShaderMaterial` meshes with scrolling noise, foam bands, bank foam, sparkles and vertex movement. Both include three.js fog chunks so they fade into the horizon; fog uniforms are cloned from `UniformsLib.fog`.
-- **Scenery batching**: almost every static model (cottage, bridge, trees, trunks, rocks, flowers, podiums, windmill) is merged into two `Batch` meshes — one matte vertex-coloured mesh and one foliage mesh whose vertex shader adds a small wind sway using a per-vertex `aSway` attribute. That keeps draw calls around 80–200 even with thousands of objects.
+- **Scenery batching**: almost every static model (cottage, bridge, trees, trunks, rocks, flowers, podiums, windmill) is merged into two `Batch` meshes — one matte vertex-coloured mesh and one foliage mesh whose vertex shader adds a small wind sway using a per-vertex `aSway` attribute. That keeps draw calls roughly in the 60–220 range even with thousands of objects.
 - **Grass**: about 3,100 instanced tufts with a wind shader driven by `instanceMatrix`.
 - **The villager**: built from primitive meshes with a jointed rig (hips, legs, torso, arms, head, hat sprout, scarf tail). It walks, jogs, turns smoothly, breathes and looks around while idle, blinks, and does a tiny happy hop when you interact. A 2D storybook portrait of the same character is drawn at runtime for the exhibit panels (`drawVillagerPortrait` in `js/ui.js`).
 - **Collision**: 2D circle/rect colliders in the XZ plane, assembled by every world builder; the river is non-walkable except while inside the bridge's walkable lane, and the outer coast is limited by terrain height. Movement resolves X and Z separately so you slide along obstacles.
@@ -165,7 +165,9 @@ tools/                  dev-only headless-Chrome test helpers (not needed by the
 | `harness.mjs` | tiny static server + Chrome DevTools Protocol driver (`launch`, `waitReady`, `shot`, `press`, …) |
 | `smoke.mjs` | end-to-end checks: boot, all 24 soundtrack files, start button, all six podiums (approach, E opens, résumé content, close, journal counter, completion toast), real `E`/arrow/`Esc` key events, cottage + mailbox, walking, bridge deck elevation, bridge crossing, river blocking, dot paging, deep link |
 | `shoot.mjs` | one-off screenshots (`title`, `play`, `intro`, `bridge`, `plaza`, `south`, `home`, `overlay:who`, `podium:projects`) |
-| `tour.mjs` | one browser session that captures the title, gameplay, bridge, plaza, south overlook, cottage overlay and all six exhibits |
+| `tour.mjs` | one browser session that captures the title, gameplay, bridge, plaza, south overlook, cottage overlay and all six exhibits as JPEGs |
+| `layout.mjs` | responsive checks at 1280×800 and 390×844 (phone): title fit, HUD bounds, touch D-pad events, every exhibit's overlay bounds, scrollable body, no sideways clipping |
+| `lint.mjs` | quick report of imported names that are never used in `js/` |
 
 Example:
 
@@ -173,7 +175,9 @@ Example:
 node tools/smoke.mjs
 # writes PASS/FAIL lines to shots/progress-smoke.txt and exits non-zero on failure
 node tools/tour.mjs
-# writes screenshots to shots/tour-*.png
+# writes screenshots to shots/tour-*.jpg
+node tools/layout.mjs
+# writes PASS/FAIL lines to shots/progress-layout.txt
 ```
 
 The page exposes `window.__isle` (the `Game`) and `window.__ui` for debugging. Useful `Game` helpers: `teleport(x, z, yaw, snapCamera)`, `snapCamera()`, `step(dt)`, `tryInteract()`, `getState()`.

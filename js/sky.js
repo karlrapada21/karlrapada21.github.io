@@ -11,9 +11,9 @@ import { TAU, mulberry32, rr, clamp, smoothstep } from './core.js';
 
 function createSkyDome(scene) {
   const uniforms = {
-    uTop: { value: new THREE.Color(0x52b1e2) },
-    uMid: { value: new THREE.Color(0x9adce9) },
-    uHorizon: { value: new THREE.Color(0xfff0d4) },
+    uTop: { value: new THREE.Color(0x3ba8e2).multiplyScalar(1.35) },
+    uMid: { value: new THREE.Color(0x8ad7e8).multiplyScalar(1.3) },
+    uHorizon: { value: new THREE.Color(0xffe7c4) },
     uSunDir: { value: new THREE.Vector3(-0.42, 0.66, 0.52).normalize() },
   };
   const mat = new THREE.ShaderMaterial({
@@ -21,7 +21,6 @@ function createSkyDome(scene) {
     side: THREE.BackSide,
     depthWrite: false,
     fog: false,
-    toneMapped: false,
     vertexShader: /* glsl */ `
       varying vec3 vDir;
       void main() {
