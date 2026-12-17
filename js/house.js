@@ -14,7 +14,7 @@ import {
   roundRectPath,
   fitText,
 } from './build.js';
-import { TAU, clamp, rr, pick, mulberry32 } from './core.js';
+import { TAU, clamp, rr, mulberry32 } from './core.js';
 import { HOUSE, GARDEN, terrainHeight } from './world.js';
 
 /* ---------------- painted roof shingles ---------------- */

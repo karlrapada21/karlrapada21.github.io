@@ -5,7 +5,7 @@
 
 import * as THREE from './vendor/three.module.min.js';
 import { Batch, addBeam, makeGlowTexture } from './build.js';
-import { TAU, rr, mulberry32 } from './core.js';
+import { TAU } from './core.js';
 import { WINDMILL, PLAZA, terrainHeight, BRIDGE } from './world.js';
 
 /* ---------------- hilltop windmill with turning sails ---------------- */

@@ -5,8 +5,7 @@
 
 import * as THREE from './vendor/three.module.min.js';
 import { Batch, makeSmoothMaterial } from './build.js';
-import { TAU, rr, clamp, mulberry32 } from './core.js';
-import { RIVER_Y, riverZ, riverHalf, terrainHeight } from './world.js';
+import { RIVER_Y, riverZ, terrainHeight } from './world.js';
 
 /* ---------------- koi ---------------- */
 

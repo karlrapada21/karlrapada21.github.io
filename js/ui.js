@@ -14,7 +14,7 @@ import {
   EXHIBIT_IDS,
 } from './data.js';
 import { Audio } from './audio.js';
-import { TAU, clamp, mulberry32, rr } from './core.js';
+import { TAU, clamp, mulberry32 } from './core.js';
 import {
   ISLAND,
   PLAZA,

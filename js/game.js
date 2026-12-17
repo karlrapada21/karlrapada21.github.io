@@ -5,20 +5,18 @@
    ============================================================ */
 
 import * as THREE from './vendor/three.module.min.js';
-import { TAU, clamp, lerp, damp, dampAngle, smoothstep } from './core.js';
+import { clamp, lerp, damp, dampAngle, smoothstep } from './core.js';
 import {
   SPAWN,
   HOUSE,
   PLAZA,
   BRIDGE,
-  WINDMILL,
   BIG_TREE,
   riverZ,
   riverHalf,
   terrainHeight,
   groundHeight,
   canStandAt,
-  islandEdge,
 } from './world.js';
 import { Batch, makeSolidMaterial, makeFoliageMaterial } from './build.js';
 import { buildSky } from './sky.js';

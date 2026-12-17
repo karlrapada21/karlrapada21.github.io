@@ -16,7 +16,7 @@ import {
   roundRectPath,
   fitText,
 } from './build.js';
-import { TAU, clamp, rr, damp } from './core.js';
+import { TAU, damp } from './core.js';
 import { PLAZA, PODIUM_SPOTS } from './world.js';
 
 const BASE_Y = PLAZA.y + 0.062;

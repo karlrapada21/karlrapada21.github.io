@@ -5,7 +5,7 @@
 
 import * as THREE from './vendor/three.module.min.js';
 import { Batch, addBeam, makeSmoothMaterial } from './build.js';
-import { TAU, clamp, damp, lerp } from './core.js';
+import { TAU, clamp, damp } from './core.js';
 
 const COL = {
   skin: 0xf0c29d,

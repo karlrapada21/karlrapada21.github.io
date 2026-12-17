@@ -5,12 +5,11 @@
 
 import * as THREE from './vendor/three.module.min.js';
 import { makeCanvasTexture } from './build.js';
-import { TAU, clamp, lerp, smoothstep, mulberry32, rr, fbm, valueNoise } from './core.js';
+import { TAU, clamp, lerp, smoothstep, mulberry32, rr, fbm } from './core.js';
 import {
   WORLD,
   PLAZA,
   RIVER_Y,
-  HOUSE,
   riverZ,
   riverHalf,
   terrainHeight,

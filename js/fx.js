@@ -5,7 +5,7 @@
 
 import * as THREE from './vendor/three.module.min.js';
 import { makeCanvasTexture, makeGlowTexture } from './build.js';
-import { TAU, rr, clamp, lerp, smoothstep } from './core.js';
+import { TAU, rr, clamp, smoothstep } from './core.js';
 import { HOUSE, SPAWN, RIVER_Y, riverZ, riverHalf, terrainHeight } from './world.js';
 
 /** keep in sync with the chimney in house.js */
