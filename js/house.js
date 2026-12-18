@@ -418,34 +418,57 @@ function makeMatTexture() {
   });
 }
 
-/** curved gabled roof surface, ridge along X, in cottage-local coordinates */
+/* ---------------- curved gabled roof ---------------- */
+
+/**
+ * The ridge runs along Z (front → back) and the two slopes fall away
+ * toward ±X, so the gable walls live on the front/back faces.
+ * All roof geometry, trim and gable walls read from this one profile.
+ */
+const ROOF = {
+  ridgeY: 7.15,
+  drop: 2.65,
+  curve: 0.72,
+  gap: 0.03, // tiny flat at the ridge, hidden under the ridge cap
+  run: 4.8, // lateral run of each slope, ridge → eave edge
+  halfLen: 3.9, // half length along the ridge (front/back overhang)
+  slices: 12, // slope subdivisions shared by the roof mesh and gable walls
+  wallHalf: 4.0, // half width of the plaster walls
+  wallTop: 4.8, // top of the plaster walls
+};
+const ROOF_EAVE_X = ROOF.gap + ROOF.run;
+
+/** roof surface height at local lateral offset x */
+function roofSurfaceY(x) {
+  const s = clamp((Math.abs(x) - ROOF.gap) / ROOF.run, 0, 1);
+  return ROOF.ridgeY - ROOF.drop * Math.pow(s, ROOF.curve);
+}
+
+/** curved gabled roof surface, ridge along Z, in cottage-local coordinates */
 function makeRoofGeometry() {
-  const NX = 14;
-  const NS = 12;
+  const NL = 12; // segments along the ridge
+  const NS = ROOF.slices;
   const pos = [];
   const uv = [];
   const idx = [];
-  const halfL = 5.05;
   for (const side of [-1, 1]) {
     const base = pos.length / 3;
-    for (let ix = 0; ix <= NX; ix++) {
-      const x = -halfL + (ix / NX) * halfL * 2;
+    for (let il = 0; il <= NL; il++) {
+      const z = -ROOF.halfLen + (il / NL) * ROOF.halfLen * 2;
       for (let is = 0; is <= NS; is++) {
         const s = is / NS;
-        const y = 7.15 - 2.65 * Math.pow(s, 0.72);
-        const z = side * (0.03 + 3.79 * s);
-        pos.push(x, y, z);
-        uv.push(((x + halfL) / (halfL * 2)) * 3.1, s * 2.6);
+        pos.push(side * (ROOF.gap + ROOF.run * s), ROOF.ridgeY - ROOF.drop * Math.pow(s, ROOF.curve), z);
+        uv.push((il / NL) * 2.4, s * 2.6);
       }
     }
-    for (let ix = 0; ix < NX; ix++) {
+    for (let il = 0; il < NL; il++) {
       for (let is = 0; is < NS; is++) {
-        const a = base + ix * (NS + 1) + is;
+        const a = base + il * (NS + 1) + is;
         const b = a + 1;
         const c = a + NS + 1;
         const d = c + 1;
-        if (side > 0) idx.push(a, b, c, b, d, c);
-        else idx.push(a, c, b, b, c, d);
+        if (side > 0) idx.push(a, c, b, b, c, d);
+        else idx.push(a, b, c, b, d, c);
       }
     }
   }
@@ -455,6 +478,30 @@ function makeRoofGeometry() {
   geo.setIndex(idx);
   geo.computeVertexNormals();
   return geo;
+}
+
+/** gable wall outline — its top edge follows the roof mesh, tucked just under it */
+function makeGableShape() {
+  const half = ROOF.wallHalf;
+  const top = [[0, ROOF.ridgeY - 0.03]];
+  for (let k = 0; k <= ROOF.slices; k++) {
+    const s = k / ROOF.slices;
+    const x = ROOF.gap + ROOF.run * s;
+    const y = ROOF.ridgeY - ROOF.drop * Math.pow(s, ROOF.curve) - 0.03;
+    if (x >= half) {
+      const [px, py] = top[top.length - 1];
+      top.push([half, py + ((y - py) * (half - px)) / (x - px)]);
+      break;
+    }
+    top.push([x, y]);
+  }
+  const shape = new THREE.Shape();
+  shape.moveTo(-half, ROOF.wallTop);
+  shape.lineTo(half, ROOF.wallTop);
+  for (let i = top.length - 1; i >= 0; i--) shape.lineTo(top[i][0], top[i][1]);
+  for (let i = 1; i < top.length; i++) shape.lineTo(-top[i][0], top[i][1]);
+  shape.closePath();
+  return shape;
 }
 
 /* ---------------- the cottage ---------------- */
@@ -503,20 +550,16 @@ function buildCottage(scene, solidMat, foliageMat) {
   /* timber frame */
   for (const sx of [-1, 1]) {
     for (const sz of [-1, 1]) {
-      addBeam(solid, [sx * 4.02, 0.9, sz * 2.92], [sx * 4.02, 4.8, sz * 2.92], 0.18, 0x744f36, { depth: 0.18 });
+      addBeam(solid, [sx * 4.02, 0.9, sz * 2.92], [sx * 4.02, 4.76, sz * 2.92], 0.18, 0x744f36, { depth: 0.18 });
     }
   }
-  addBeam(solid, [-4.08, 4.76, 2.95], [4.08, 4.76, 2.95], 0.16, 0x744f36, { depth: 0.16 });
-  addBeam(solid, [-4.08, 4.76, -2.95], [4.08, 4.76, -2.95], 0.16, 0x744f36, { depth: 0.16 });
-  addBeam(solid, [4.04, 4.76, -2.94], [4.04, 4.76, 2.94], 0.16, 0x744f36, { depth: 0.16 });
-  addBeam(solid, [-4.04, 4.76, -2.94], [-4.04, 4.76, 2.94], 0.16, 0x744f36, { depth: 0.16 });
+  addBeam(solid, [-4.08, 4.72, 2.95], [4.08, 4.72, 2.95], 0.16, 0x744f36, { depth: 0.16 });
+  addBeam(solid, [-4.08, 4.72, -2.95], [4.08, 4.72, -2.95], 0.16, 0x744f36, { depth: 0.16 });
+  addBeam(solid, [4.04, 4.72, -2.94], [4.04, 4.72, 2.94], 0.16, 0x744f36, { depth: 0.16 });
+  addBeam(solid, [-4.04, 4.72, -2.94], [-4.04, 4.72, 2.94], 0.16, 0x744f36, { depth: 0.16 });
 
-  /* front & back gable walls */
-  const gable = new THREE.Shape();
-  gable.moveTo(-4.0, 4.8);
-  gable.lineTo(4.0, 4.8);
-  gable.lineTo(0, 7.12);
-  gable.closePath();
+  /* front & back gable walls — their top edge hugs the curved roof */
+  const gable = makeGableShape();
   for (const zPos of [2.72, -2.9]) {
     const geo = new THREE.ExtrudeGeometry(gable, { depth: 0.2, bevelEnabled: false });
     solid.add(geo, 0xf3e6cc, 0, 0, zPos);
@@ -528,27 +571,34 @@ function buildCottage(scene, solidMat, foliageMat) {
   roof.receiveShadow = true;
   roof.name = 'roof';
   g.add(roof);
-  solid.add(new THREE.CylinderGeometry(0.16, 0.16, 10.4, 10), 0x8c3f2f, 0, 7.18, 0, { rz: Math.PI / 2 });
-  solid.ico(0.23, 1, 0x7b3a2d, 5.25, 7.18, 0);
-  solid.ico(0.23, 1, 0x7b3a2d, -5.25, 7.18, 0);
+  /* ridge cap + finials running front → back */
+  solid.add(new THREE.CylinderGeometry(0.16, 0.16, ROOF.halfLen * 2 + 0.3, 10), 0x8c3f2f, 0, 7.18, 0, { rx: Math.PI / 2 });
+  solid.ico(0.23, 1, 0x7b3a2d, 0, 7.18, ROOF.halfLen + 0.25);
+  solid.ico(0.23, 1, 0x7b3a2d, 0, 7.18, -(ROOF.halfLen + 0.25));
+
+  /* eaves boards along the side eaves + bargeboards on the curved gable edges */
   for (const side of [-1, 1]) {
-    solid.box(10.5, 0.14, 0.2, 0x6c4831, 0, 4.47, side * 3.84);
+    solid.box(0.2, 0.14, ROOF.halfLen * 2 + 0.4, 0x6c4831, side * (ROOF_EAVE_X + 0.02), 4.47, 0);
     for (const sx of [-1, 1]) {
       for (let i = 0; i < 4; i++) {
         const s0 = i / 4;
         const s1 = (i + 1) / 4;
-        const p = (s) => [sx * 5.0, 7.15 - 2.65 * Math.pow(s, 0.72) - 0.03, side * (0.03 + 3.79 * s)];
+        const p = (s) => [
+          sx * (ROOF.gap + ROOF.run * s),
+          ROOF.ridgeY - ROOF.drop * Math.pow(s, ROOF.curve) - 0.03,
+          side * (ROOF.halfLen - 0.05),
+        ];
         addBeam(solid, p(s0), p(s1), 0.15, 0x6c4831, { depth: 0.2 });
       }
     }
   }
 
-  /* chimney */
-  solid.box(1.0, 2.65, 1.0, 0xa09a8d, 2.35, 6.82, -0.85);
-  solid.box(1.06, 0.12, 1.06, 0x8b8478, 2.35, 7.28, -0.85);
-  solid.box(1.06, 0.12, 1.06, 0x8b8478, 2.35, 7.92, -0.85);
-  solid.box(1.24, 0.18, 1.24, 0x7d766a, 2.35, 8.22, -0.85);
-  solid.cyl(0.23, 0.3, 0.32, 10, 0x5b4a40, 2.35, 8.44, -0.85, { open: true });
+  /* chimney seated on the right-hand roof slope */
+  solid.box(1.0, 2.9, 1.0, 0xa09a8d, 2.35, 6.72, -0.85);
+  solid.box(1.06, 0.12, 1.06, 0x8b8478, 2.35, 7.3, -0.85);
+  solid.box(1.06, 0.12, 1.06, 0x8b8478, 2.35, 7.95, -0.85);
+  solid.box(1.24, 0.18, 1.24, 0x7d766a, 2.35, 8.25, -0.85);
+  solid.cyl(0.23, 0.3, 0.32, 10, 0x5b4a40, 2.35, 8.47, -0.85, { open: true });
 
   /* porch deck, steps, posts & little awning */
   for (let k = 0; k < 4; k++) {
@@ -660,15 +710,15 @@ function buildCottage(scene, solidMat, foliageMat) {
   ]) {
     plants.ico(0.08, 0, fc, -3.64 + Math.sin(fy * 3.1) * 0.17, fy, 3.08, { sway: 0.22 });
   }
-  const roofYAt = (z) => 7.15 - 2.65 * Math.pow(Math.max(0, (Math.abs(z) - 0.03) / 3.79), 0.72);
-  for (const [ix, iz, r] of [
+  /* ivy that climbed the corner keeps spilling onto the front-left roof */
+  for (const [px, pz, r] of [
     [-3.85, 3.15, 0.26],
     [-4.25, 3.5, 0.22],
     [-3.2, 3.42, 0.2],
     [-3.55, 3.75, 0.24],
     [-4.55, 3.12, 0.18],
   ]) {
-    plants.ico(r, 1, 0xffffff, ix, roofYAt(iz) + 0.13, iz, {
+    plants.ico(r, 1, 0xffffff, px, roofSurfaceY(px) + 0.13, pz, {
       sx: 1.15,
       sy: 0.62,
       sz: 0.95,
@@ -677,12 +727,12 @@ function buildCottage(scene, solidMat, foliageMat) {
       sway: 0.22,
     });
   }
-  for (const [fx, fz, fc] of [
+  for (const [px, pz, fc] of [
     [-3.7, 3.28, 0xfff6e4],
     [-4.05, 3.52, 0xf6a9bf],
     [-3.3, 3.55, 0xffd35e],
   ]) {
-    plants.ico(0.07, 0, fc, fx, roofYAt(fz) + 0.27, fz, { sway: 0.25 });
+    plants.ico(0.07, 0, fc, px, roofSurfaceY(px) + 0.27, pz, { sway: 0.25 });
   }
 
   /* merge & attach */

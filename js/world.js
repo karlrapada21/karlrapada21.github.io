@@ -152,6 +152,10 @@ export function terrainHeight(x, z) {
   const padS = 1 - smoothstep(1.9, 3.9, Math.hypot(x - BRIDGE.x, z - (BRIDGE.z1 + 0.35)));
   out = lerp(out, BRIDGE.yEnd, Math.max(padN, padS));
 
+  /* re-assert the windmill knoll after the coastal blend — the knoll sits near
+     the shore, so without this the tower would sink below the tide line */
+  out = lerp(out, WINDMILL.y, 1 - smoothstep(2.3, 4.6, wd));
+
   return out;
 }
 
