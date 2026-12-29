@@ -140,12 +140,31 @@ function buildBench(ctx) {
   solid.box(1.75, 0.07, 0.07, 0x5d4634, bx, y + 0.32, bz + 0.13);
   colliders.push({ type: 'circle', x: bx, z: bz - 0.05, r: 0.95 });
 
-  /* little view plaque on a post */
-  solid.box(0.1, 1.1, 0.1, 0x7c5b3c, bx + 1.65, y + 0.55, bz + 0.25);
-  solid.box(0.64, 0.34, 0.07, 0xf1e3c6, bx + 1.65, y + 1.16, bz + 0.25);
-  solid.box(0.7, 0.07, 0.12, 0x7c5b3c, bx + 1.65, y + 1.35, bz + 0.25);
-  solid.box(0.7, 0.07, 0.12, 0x7c5b3c, bx + 1.65, y + 0.97, bz + 0.25);
-  colliders.push({ type: 'circle', x: bx + 1.65, z: bz + 0.25, r: 0.22 });
+  /* little view plaque on a post, planted into the slope beside the bench */
+  const vx = bx + 1.44;
+  const vz = bz - 0.16;
+  const vy = terrainHeight(vx, vz);
+  const plaqueY = y + 1.16;
+  const signWood = 0x7c5b3c;
+  const signWoodDark = 0x62462f;
+  const postTop = plaqueY - 0.19;
+  const postBottom = vy - 0.55;
+  solid.box(0.1, postTop - postBottom, 0.1, signWood, vx, (postTop + postBottom) / 2, vz);
+  solid.box(0.64, 0.34, 0.06, 0xf1e3c6, vx, plaqueY, vz);
+  solid.box(0.7, 0.07, 0.14, signWood, vx, plaqueY + 0.19, vz);
+  solid.box(0.7, 0.07, 0.14, signWood, vx, plaqueY - 0.19, vz);
+  solid.box(0.78, 0.045, 0.18, signWoodDark, vx, plaqueY + 0.2475, vz);
+  /* tiny painted sun-over-waves motif on the path-facing side */
+  solid.sphere(0.052, 10, 6, 0xe2b25a, vx, plaqueY + 0.06, vz - 0.034, { sz: 0.25 });
+  solid.box(0.26, 0.024, 0.014, 0x6d96a0, vx, plaqueY - 0.02, vz - 0.034);
+  solid.box(0.2, 0.024, 0.014, 0x6d96a0, vx + 0.03, plaqueY - 0.07, vz - 0.034);
+  for (const [rx, rz, r] of [
+    [vx - 0.14, vz + 0.04, 0.11],
+    [vx + 0.13, vz - 0.03, 0.085],
+  ]) {
+    solid.ico(r, 0, 0x9d998d, rx, terrainHeight(rx, rz) - r * 0.18, rz, { sx: 1.2, sy: 0.6, sz: 1.0 });
+  }
+  colliders.push({ type: 'circle', x: vx, z: vz, r: 0.24 });
 
   /* flower pots beside the bench */
   for (const [dx, col] of [

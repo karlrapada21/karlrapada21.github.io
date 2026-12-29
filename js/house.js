@@ -868,11 +868,25 @@ function buildGarden(ctx) {
   solid.sphere(0.075, 6, 5, 0xe8c67c, sx + 0.62, sy + 1.45, sz + 0.05);
   colliders.push({ type: 'circle', x: sx, z: sz, r: 0.36 });
 
-  /* little garden sign */
+  /* little garden sign — the board rests on a ledge above the post */
   const signX = gx - 3.0;
   const signZ = gz + 2.15;
   const signY = terrainHeight(signX, signZ);
-  solid.box(0.1, 1.15, 0.1, 0x7c5b3c, signX, signY + 0.57, signZ);
+  const boardY = signY + 1.42;
+  const visibleBottom = boardY - 0.77 / 2 + 0.77 * (1 / 170);
+  const ledgeTop = visibleBottom + 0.018;
+  const ledgeH = 0.07;
+  const postTop = ledgeTop - 0.03;
+  const postBottom = signY - 0.16;
+  solid.box(0.11, postTop - postBottom, 0.11, 0x7c5b3c, signX, (postTop + postBottom) / 2, signZ);
+  solid.box(1.0, ledgeH, 0.16, 0x6f4d34, signX, ledgeTop - ledgeH / 2, signZ);
+  for (const s of [-1, 1]) {
+    addBeam(solid, [signX + s * 0.055, ledgeTop - ledgeH - 0.28, signZ], [signX + s * 0.33, ledgeTop - ledgeH + 0.01, signZ], 0.046, 0x6b4a32, {
+      depth: 0.065,
+    });
+  }
+  solid.ico(0.19, 0, 0x9d998d, signX, signY + 0.04, signZ, { sx: 1.3, sy: 0.55, sz: 1.1 });
+  solid.ico(0.1, 0, 0xa8a396, signX + 0.2, signY + 0.02, signZ - 0.05, { sx: 1.1, sy: 0.55, sz: 0.95 });
   const tex = makeCanvasTexture(320, 170, (g, w, h) => {
     g.clearRect(0, 0, w, h);
     g.fillStyle = '#f4e7cb';
@@ -891,9 +905,10 @@ function buildGarden(ctx) {
     g.fillText('turnips · pumpkins · greens', w / 2, h / 2 + 34);
   });
   const board = makeBoardMesh(tex, 1.45, 0.77);
-  board.position.set(signX, signY + 1.25, signZ + 0.07);
+  board.position.set(signX, boardY, signZ);
   board.rotation.y = Math.PI;
   ctx.scene.add(board);
+  ctx.colliders.push({ type: 'circle', x: signX, z: signZ, r: 0.22 });
 }
 
 /* ---------------- mailbox (writes straight to The Mailbox exhibit) ---------------- */

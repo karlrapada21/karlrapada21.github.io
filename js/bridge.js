@@ -70,10 +70,32 @@ function makeSignTexture(title, subtitle) {
 function addSignPost(ctx, x, z, title, subtitle, width, height, boardLift) {
   const { solid, scene } = ctx;
   const y = terrainHeight(x, z);
-  solid.box(0.12, boardLift + 0.35, 0.12, 0x7c573b, x, y + (boardLift + 0.35) / 2, z);
-  solid.ico(0.2, 0, 0x9d998d, x, y + 0.07, z, { sy: 0.5 });
+  const boardY = y + boardLift;
+
+  /* lowest opaque row of paint inside the texture's transparent margin */
+  const visibleBottom = boardY - height / 2 + height * (6 / 250);
+  const ledgeTop = visibleBottom + 0.018;
+  const ledgeH = 0.085;
+  const postTop = ledgeTop - 0.04;
+  const postBottom = y - 0.18;
+
+  /* single post planted into the turf, ending inside the ledge under the board */
+  solid.box(0.14, postTop - postBottom, 0.14, 0x7c573b, x, (postTop + postBottom) / 2, z);
+  /* little shelf + collar that carry the board, with two angled braces */
+  solid.box(1.24, ledgeH, 0.17, 0x6f4d34, x, ledgeTop - ledgeH / 2, z);
+  solid.box(0.2, 0.07, 0.2, 0x664630, x, ledgeTop - ledgeH - 0.025, z);
+  for (const s of [-1, 1]) {
+    addBeam(solid, [x + s * 0.06, ledgeTop - 0.33, z], [x + s * 0.42, ledgeTop - ledgeH + 0.01, z], 0.052, 0x6b4a32, {
+      depth: 0.075,
+    });
+  }
+  /* mossy stone footing */
+  solid.ico(0.21, 0, 0x9d998d, x, y + 0.06, z, { sx: 1.3, sy: 0.55, sz: 1.1 });
+  solid.ico(0.12, 0, 0xa8a396, x + 0.22, y + 0.03, z + 0.05, { sx: 1.1, sy: 0.55, sz: 0.95 });
+  solid.ico(0.1, 0, 0x8f8b80, x - 0.2, y + 0.02, z - 0.07, { sx: 1.1, sy: 0.5, sz: 1.0 });
+
   const board = makeBoardMesh(makeSignTexture(title, subtitle), width, height);
-  board.position.set(x, y + boardLift, z - 0.075);
+  board.position.set(x, boardY, z);
   board.rotation.y = Math.PI;
   scene.add(board);
   ctx.colliders.push({ type: 'circle', x, z, r: 0.22 });

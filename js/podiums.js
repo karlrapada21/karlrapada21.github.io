@@ -333,6 +333,9 @@ export function buildPodiums(ctx) {
     64
   );
   const list = [];
+  /* gentle idle turn, plus a small boost when the villager steps up */
+  const SPIN_IDLE = 0.28;
+  const SPIN_ACTIVE = 0.22;
   const A = 0xb4a895;
   const B = 0xc8bca6;
   const C = 0xdacfb8;
@@ -372,15 +375,41 @@ export function buildPodiums(ctx) {
     }
 
     /* wooden sign facing the centre of the plaza */
-    const pL = toWorld(-0.72, 0.66, 1.5);
-    const pR = toWorld(0.72, 0.66, 1.5);
-    solid.box(0.12, 1.34, 0.12, 0x8b6444, pL.x, BASE_Y + 0.67, pL.z, { ry: f });
-    solid.box(0.12, 1.34, 0.12, 0x8b6444, pR.x, BASE_Y + 0.67, pR.z, { ry: f });
-    const barA = toWorld(-0.84, 1.75, 1.5);
-    const barB = toWorld(0.84, 1.75, 1.5);
-    addBeam(solid, [barA.x, barA.y, barA.z], [barB.x, barB.y, barB.z], 0.1, 0x8b6444, { depth: 0.13 });
-    const boardPos = toWorld(0, 1.17, 1.55);
-    const board = makeBoardMesh(makeSignTexture(spot), 2.2, 1.06);
+    const boardW = 2.2;
+    const boardH = 1.06;
+    const boardY = 1.24;
+    const signZ = 1.5;
+    const postX = 1.185;
+    const postH = 1.96;
+    /* opaque edges of the painted board (its green border sits 5px in, 11px up from the bottom) */
+    const visibleTop = boardY + boardH / 2 - boardH * (5 / 300);
+    const visibleBottom = boardY - boardH / 2 + boardH * (11 / 300);
+    const railH = 0.085;
+    const railD = 0.15;
+    const railOverlap = 0.018;
+    const topRailY = visibleTop - railOverlap + railH / 2;
+    const botRailY = visibleBottom + railOverlap - railH / 2;
+
+    for (const sx of [-1, 1]) {
+      const foot = toWorld(sx * postX, 0.05, signZ);
+      const shaft = toWorld(sx * postX, postH / 2, signZ);
+      const cap = toWorld(sx * postX, postH + 0.035, signZ);
+      const knob = toWorld(sx * postX, postH + 0.12, signZ);
+      solid.box(0.24, 0.1, 0.24, 0x6b4a32, foot.x, foot.y, foot.z);
+      solid.box(0.13, postH, 0.13, 0x8b6444, shaft.x, shaft.y, shaft.z);
+      solid.box(0.19, 0.07, 0.19, 0x6b4a32, cap.x, cap.y, cap.z);
+      solid.ico(0.068, 0, 0x6b4a32, knob.x, knob.y, knob.z);
+      colliders.push({ type: 'circle', x: shaft.x, z: shaft.z, r: 0.17 });
+    }
+    /* rails clamped over the top and bottom edges, tucked into the two posts */
+    for (const railY of [topRailY, botRailY]) {
+      const a = toWorld(-postX - 0.08, railY, signZ);
+      const b = toWorld(postX + 0.08, railY, signZ);
+      addBeam(solid, [a.x, a.y, a.z], [b.x, b.y, b.z], railH, 0x8b6444, { depth: railD });
+    }
+
+    const boardPos = toWorld(0, boardY, signZ);
+    const board = makeBoardMesh(makeSignTexture(spot), boardW, boardH);
     board.position.set(boardPos.x, boardPos.y, boardPos.z);
     board.rotation.y = f;
     scene.add(board);
@@ -474,6 +503,7 @@ export function buildPodiums(ctx) {
       active: false,
       boost: 0,
       phase: index * 1.37,
+      spin: index * 1.37,
     });
   }
 
@@ -481,9 +511,11 @@ export function buildPodiums(ctx) {
     for (const p of list) {
       p.boost = damp(p.boost, p.active ? 1 : 0, 6, dt);
       const ph = p.phase;
-      const bob = Math.sin(t * (1.5 + p.boost * 0.8) + ph) * (0.1 + p.boost * 0.045);
+      const bob = Math.sin(t * (1.3 + p.boost * 0.4) + ph) * (0.095 + p.boost * 0.02);
       p.spinner.position.y = 1.76 + bob;
-      p.spinner.rotation.y = t * (0.55 + p.boost * 1.15) + ph;
+      /* accumulate the angle so speed changes blend smoothly without snapping */
+      p.spin += dt * (SPIN_IDLE + p.boost * SPIN_ACTIVE);
+      p.spinner.rotation.y = p.spin;
       p.spinner.rotation.z = Math.sin(t * 0.7 + ph) * 0.08;
 
       p.halo.scale.setScalar(1 + Math.sin(t * 2 + ph) * 0.05 + p.boost * 0.12);
