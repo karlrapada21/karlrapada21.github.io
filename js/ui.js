@@ -21,6 +21,7 @@ import {
   HOUSE,
   WINDMILL,
   BIG_TREE,
+  PIER,
   PATHS,
   PODIUM_SPOTS,
   riverZ,
@@ -959,6 +960,35 @@ export class UI {
         });
         g.stroke();
       }
+    }
+
+    /* overlook pier */
+    const pierX = this._mx(PIER.x);
+    const pierTop = this._my(PIER.z1);
+    const pierBot = this._my(PIER.z0);
+    const pierW = PIER.half * 2 * 3.78;
+    const pierH = pierBot - pierTop;
+    g.fillStyle = 'rgba(50,40,28,0.22)';
+    g.beginPath();
+    if (g.roundRect) g.roundRect(pierX - pierW / 2 + 1.5, pierTop + 2, pierW, pierH, 2.5);
+    else g.rect(pierX - pierW / 2 + 1.5, pierTop + 2, pierW, pierH);
+    g.fill();
+    g.fillStyle = '#b08154';
+    g.strokeStyle = '#6f4e33';
+    g.lineWidth = 1.8;
+    g.beginPath();
+    if (g.roundRect) g.roundRect(pierX - pierW / 2, pierTop, pierW, pierH, 2.5);
+    else g.rect(pierX - pierW / 2, pierTop, pierW, pierH);
+    g.fill();
+    g.stroke();
+    g.strokeStyle = 'rgba(90,62,38,0.45)';
+    g.lineWidth = 1;
+    for (let i = 1; i < 9; i++) {
+      const yy = pierTop + (pierH * i) / 9;
+      g.beginPath();
+      g.moveTo(pierX - pierW / 2 + 1.5, yy);
+      g.lineTo(pierX + pierW / 2 - 1.5, yy);
+      g.stroke();
     }
 
     /* river */

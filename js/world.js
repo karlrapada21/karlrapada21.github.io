@@ -37,6 +37,16 @@ export const BRIDGE = {
   rise: 0.95,
 };
 
+/* timber viewing pier at the south overlook, with the bench on its seaward end */
+export const PIER = {
+  x: 1.4,
+  z0: 40.0,
+  z1: 50.0,
+  half: 2.0,
+  walkHalf: 1.44,
+  y: 1.08,
+};
+
 export const SPAWN = { x: -0.7, z: -11.8, yaw: 0 };
 
 export const WINDMILL = { x: 20.5, z: -27.5, y: 4.4 };
@@ -159,16 +169,18 @@ export function terrainHeight(x, z) {
   return out;
 }
 
-/** foot height for the player — bridge deck wins over terrain when on it */
+/** foot height for the player — bridge and pier decks win over terrain when on them */
 export function groundHeight(x, z) {
+  let h = terrainHeight(x, z);
   if (
     Math.abs(x - BRIDGE.x) <= BRIDGE.deckHalf + 0.06 &&
     z >= BRIDGE.z0 - 0.3 &&
     z <= BRIDGE.z1 + 0.3
   ) {
-    return Math.max(terrainHeight(x, z), bridgeHeight(z));
+    h = Math.max(h, bridgeHeight(z));
   }
-  return terrainHeight(x, z);
+  if (isOnPier(x, z)) h = Math.max(h, PIER.y);
+  return h;
 }
 
 export function isOnBridgeDeck(x, z) {
@@ -177,6 +189,11 @@ export function isOnBridgeDeck(x, z) {
     z >= BRIDGE.z0 - 0.2 &&
     z <= BRIDGE.z1 + 0.2
   );
+}
+
+/** walkable footprint of the overlook pier (stays inside its railings and end) */
+export function isOnPier(x, z) {
+  return Math.abs(x - PIER.x) <= PIER.walkHalf && z >= PIER.z0 - 0.28 && z <= PIER.z1 - 0.38;
 }
 
 /* ---------------- paths ---------------- */
@@ -242,7 +259,7 @@ export const PATHS = [
     pts: [
       [PLAZA.x, PLAZA.z + PLAZA.flatR - 0.6],
       [PLAZA.x + 0.4, 38.6],
-      [PLAZA.x + 0.8, 42.4],
+      [PIER.x, PIER.z0 + 0.05],
     ],
   },
 ];
@@ -286,12 +303,13 @@ export function isInsideIsland(x, z) {
  * colliders: [{ type:'circle', x, z, r } | { type:'rect', x0, x1, z0, z1 }]
  */
 export function canStandAt(x, z, r, colliders) {
-  if (!isInsideIsland(x, z)) return false;
+  const onPier = isOnPier(x, z);
+  if (!onPier && !isInsideIsland(x, z)) return false;
 
   const onBridge =
     Math.abs(x - BRIDGE.x) <= BRIDGE.walkHalf && z >= BRIDGE.z0 - 0.15 && z <= BRIDGE.z1 + 0.15;
 
-  if (!onBridge) {
+  if (!onBridge && !onPier) {
     if (inRiverChannel(x, z, 0.18)) return false;
     if (terrainHeight(x, z) < 0.52) return false;
   }

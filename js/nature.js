@@ -12,6 +12,7 @@ import {
   HOUSE,
   WINDMILL,
   BIG_TREE,
+  PIER,
   GARDEN,
   PICNIC,
   riverZ,
@@ -464,6 +465,9 @@ export function buildNature(scene, ctx) {
   const placed = [];
   let swingPivot = null;
 
+  const onPier = (x, z, pad = 0) =>
+    Math.abs(x - PIER.x) < PIER.half + pad && z > PIER.z0 - pad - 0.2 && z < PIER.z1 + pad;
+
   function addTree(type, x, z, scale) {
     if (type === 'pine') addPine(ctx, x, z, scale, rand);
     else if (type === 'sakura') addOak(ctx, x, z, scale, rand, { sakura: true });
@@ -484,6 +488,7 @@ export function buildNature(scene, ctx) {
     if (Math.abs(x) < 5.3 + pad && z > HOUSE.z && z < 15.5) return false;
     if (Math.hypot(x - 9.2, z + 0.9) < 4.0) return false;
     if (Math.hypot(x - PICNIC.x, z - PICNIC.z) < 3.0 + pad) return false;
+    if (onPier(x, z, 0.7)) return false;
     for (const p of placed) if (Math.hypot(p.x - x, p.z - z) < spacing) return false;
     return true;
   }
@@ -544,6 +549,7 @@ export function buildNature(scene, ctx) {
     if (Math.hypot(x - WINDMILL.x, z - WINDMILL.z) < 3.8) continue;
     if (Math.hypot(x - BIG_TREE.x, z - BIG_TREE.z) < 4.0) continue;
     if (Math.hypot(x - PICNIC.x, z - PICNIC.z) < 3.4) continue;
+    if (onPier(x, z, 0.35)) continue;
     if (placed.some((p) => Math.hypot(p.x - x, p.z - z) < 2.7)) continue;
     addBush(ctx, x, z, rr(rand, 0.85, 1.25), rand, rand() < 0.45);
     placed.push({ x, z });
@@ -573,6 +579,7 @@ export function buildNature(scene, ctx) {
     if (Math.hypot(x - WINDMILL.x, z - WINDMILL.z) < 3.4) continue;
     if (Math.hypot(x - BIG_TREE.x, z - BIG_TREE.z) < 3.2) continue;
     if (Math.hypot(x - PICNIC.x, z - PICNIC.z) < 3.0) continue;
+    if (onPier(x, z, 0.35)) continue;
     if (placed.some((p) => Math.hypot(p.x - x, p.z - z) < 1.9)) continue;
     addRock(ctx, x, z, rr(rand, 0.3, 0.74), rand, true);
     rocks++;
@@ -590,6 +597,7 @@ export function buildNature(scene, ctx) {
     if (Math.abs(x - GARDEN.x) < 2.95 && Math.abs(z - GARDEN.z) < 2.05) return false;
     if (Math.hypot(x - WINDMILL.x, z - WINDMILL.z) < 2.3) return false;
     if (Math.hypot(x - BIG_TREE.x, z - BIG_TREE.z) < 1.5) return false;
+    if (onPier(x, z, 0.3)) return false;
     return true;
   };
 
@@ -645,6 +653,7 @@ export function buildNature(scene, ctx) {
     if (Math.hypot(x - WINDMILL.x, z - WINDMILL.z) < 2.2) return true;
     if (Math.hypot(x - BIG_TREE.x, z - BIG_TREE.z) < 1.5) return true;
     if (Math.hypot(x - PICNIC.x, z - PICNIC.z) < 1.9) return true;
+    if (onPier(x, z, 0.45)) return true;
     return false;
   });
 

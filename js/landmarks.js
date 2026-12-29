@@ -1,12 +1,12 @@
 /* ============================================================
    Mosslight Isle — the hilltop windmill, path lanterns and the
-   overlook bench at the southern edge of the island.
+   overlook pier with its bench at the southern edge of the island.
    ============================================================ */
 
 import * as THREE from './vendor/three.module.min.js';
 import { Batch, addBeam, makeGlowTexture } from './build.js';
 import { TAU } from './core.js';
-import { WINDMILL, PLAZA, terrainHeight, BRIDGE } from './world.js';
+import { WINDMILL, PIER, terrainHeight, BRIDGE } from './world.js';
 
 /* ---------------- hilltop windmill with turning sails ---------------- */
 
@@ -117,10 +117,65 @@ function buildPathLanterns(ctx) {
 
 function buildBench(ctx) {
   const { solid, foliage, colliders } = ctx;
-  const bx = PLAZA.x + 0.64;
-  const bz = 40.7;
-  const y = terrainHeight(bx, bz);
   const wood = 0xa27348;
+  const P = PIER;
+
+  /* ---------------- timber pier out over the southern water ---------------- */
+
+  const plankCols = [0xb98a5b, 0xa7784d, 0xc19364, 0x9e7046, 0xb28155, 0xac7d51];
+  const nPlanks = 34;
+  const deckLen = P.z1 - P.z0;
+  const seg = deckLen / nPlanks;
+  for (let i = 0; i < nPlanks; i++) {
+    const pz = P.z0 + (i + 0.5) * seg;
+    solid.box(P.half * 2 - 0.12, 0.11, seg * 0.88, plankCols[i % plankCols.length], P.x, P.y - 0.055, pz);
+  }
+  /* side fascia boards hide the ends of the planks */
+  for (const s of [-1, 1]) {
+    solid.box(0.1, 0.17, deckLen, 0x6b4a32, P.x + s * (P.half - 0.05), P.y - 0.14, (P.z0 + P.z1) / 2);
+  }
+  /* longitudinal stringers under the deck */
+  for (const sx of [-1.45, 0, 1.45]) {
+    solid.box(0.16, 0.2, deckLen - 0.2, 0x6f4b32, P.x + sx, P.y - 0.21, (P.z0 + P.z1) / 2);
+  }
+
+  /* trestle bents: piled posts rise through the deck to carry the railings */
+  const railX = P.half - 0.14;
+  const postTop = P.y + 1.02;
+  const bents = [P.z0 + 0.26, 42.3, 44.35, 46.4, 48.45, P.z1 - 0.16];
+  for (const bzBent of bents) {
+    for (const s of [-1, 1]) {
+      const px = P.x + s * railX;
+      const bottom = Math.min(terrainHeight(px, bzBent) - 0.3, P.y - 0.45);
+      solid.box(0.24, postTop - bottom, 0.24, 0x7b583b, px, (postTop + bottom) / 2, bzBent);
+      solid.box(0.31, 0.075, 0.31, 0x5f422d, px, postTop + 0.0375, bzBent);
+    }
+    solid.box(railX * 2 + 0.34, 0.16, 0.2, 0x684930, P.x, P.y - 0.38, bzBent);
+    /* crossed bracing below the deck, disappearing into the shallows */
+    addBeam(solid, [P.x - railX, P.y - 0.52, bzBent], [P.x + railX, P.y - 1.5, bzBent], 0.11, 0x6b4a32, {
+      depth: 0.09,
+    });
+    addBeam(solid, [P.x + railX, P.y - 0.52, bzBent], [P.x - railX, P.y - 1.5, bzBent], 0.11, 0x6b4a32, {
+      depth: 0.09,
+    });
+  }
+
+  /* railings along both sides, open at the shore and at the seaward end */
+  const railZ0 = P.z0 + 0.14;
+  const railZ1 = P.z1 - 0.14;
+  const railLen = railZ1 - railZ0;
+  const railMid = (railZ0 + railZ1) / 2;
+  for (const s of [-1, 1]) {
+    const rx = P.x + s * railX;
+    solid.box(0.11, 0.09, railLen, 0x8c6444, rx, P.y + 0.86, railMid);
+    solid.box(0.08, 0.07, railLen, 0x7b583b, rx, P.y + 0.44, railMid);
+  }
+
+  /* ---------------- bench on the seaward end of the pier ---------------- */
+
+  const bx = P.x - 0.16;
+  const bz = P.z1 - 1.35;
+  const y = P.y;
 
   /* seat planks */
   for (let i = 0; i < 3; i++) {
@@ -138,43 +193,43 @@ function buildBench(ctx) {
     solid.box(0.12, 0.12, 0.7, 0x5d4634, bx + sx, y + 0.68, bz - 0.12);
   }
   solid.box(1.75, 0.07, 0.07, 0x5d4634, bx, y + 0.32, bz + 0.13);
-  colliders.push({ type: 'circle', x: bx, z: bz - 0.05, r: 0.95 });
+  colliders.push({ type: 'rect', x0: bx - 1.02, x1: bx + 1.02, z0: bz - 0.38, z1: bz + 0.34 });
 
-  /* little view plaque on a post, planted into the slope beside the bench */
-  const vx = bx + 1.44;
-  const vz = bz - 0.16;
-  const vy = terrainHeight(vx, vz);
+  /* little view plaque on a post at the rail beside the bench */
+  const vx = P.x + 1.34;
+  const vz = bz + 0.12;
   const plaqueY = y + 1.16;
   const signWood = 0x7c5b3c;
   const signWoodDark = 0x62462f;
-  const postTop = plaqueY - 0.19;
-  const postBottom = vy - 0.55;
-  solid.box(0.1, postTop - postBottom, 0.1, signWood, vx, (postTop + postBottom) / 2, vz);
+  const plaquePostTop = plaqueY - 0.19;
+  const plaquePostBottom = y - 0.02;
+  solid.box(0.1, plaquePostTop - plaquePostBottom, 0.1, signWood, vx, (plaquePostTop + plaquePostBottom) / 2, vz);
+  solid.box(0.24, 0.055, 0.24, signWoodDark, vx, y + 0.0275, vz);
   solid.box(0.64, 0.34, 0.06, 0xf1e3c6, vx, plaqueY, vz);
   solid.box(0.7, 0.07, 0.14, signWood, vx, plaqueY + 0.19, vz);
   solid.box(0.7, 0.07, 0.14, signWood, vx, plaqueY - 0.19, vz);
   solid.box(0.78, 0.045, 0.18, signWoodDark, vx, plaqueY + 0.2475, vz);
-  /* tiny painted sun-over-waves motif on the path-facing side */
-  solid.sphere(0.052, 10, 6, 0xe2b25a, vx, plaqueY + 0.06, vz - 0.034, { sz: 0.25 });
-  solid.box(0.26, 0.024, 0.014, 0x6d96a0, vx, plaqueY - 0.02, vz - 0.034);
-  solid.box(0.2, 0.024, 0.014, 0x6d96a0, vx + 0.03, plaqueY - 0.07, vz - 0.034);
-  for (const [rx, rz, r] of [
-    [vx - 0.14, vz + 0.04, 0.11],
-    [vx + 0.13, vz - 0.03, 0.085],
-  ]) {
-    solid.ico(r, 0, 0x9d998d, rx, terrainHeight(rx, rz) - r * 0.18, rz, { sx: 1.2, sy: 0.6, sz: 1.0 });
+  /* tiny painted sun-over-waves motif on both faces */
+  for (const side of [-1, 1]) {
+    const mz = vz + side * 0.034;
+    solid.sphere(0.052, 10, 6, 0xe2b25a, vx, plaqueY + 0.06, mz, { sz: 0.25 });
+    solid.box(0.26, 0.024, 0.014, 0x6d96a0, vx, plaqueY - 0.02, mz);
+    solid.box(0.2, 0.024, 0.014, 0x6d96a0, vx + 0.03, plaqueY - 0.07, mz);
   }
   colliders.push({ type: 'circle', x: vx, z: vz, r: 0.24 });
 
-  /* flower pots beside the bench */
-  for (const [dx, col] of [
-    [-1.42, 0xf6a8be],
-    [-1.72, 0xffd15c],
+  /* flower pots tucked onto the deck beside the bench */
+  for (const [dx, dz, col] of [
+    [-1.58, 0.52, 0xf6a8be],
+    [-1.18, 0.54, 0xffd15c],
   ]) {
-    solid.cyl(0.2, 0.15, 0.3, 9, 0xc57a52, bx + dx, y + 0.15, bz + 0.05);
-    solid.ico(0.22, 1, 0x5d9150, bx + dx, y + 0.38, bz + 0.05, { sy: 0.8 });
-    foliage.ico(0.09, 0, col, bx + dx - 0.06, y + 0.52, bz + 0.1, { sway: 0.35 });
-    foliage.ico(0.08, 0, 0xfff4de, bx + dx + 0.09, y + 0.5, bz + 0.04, { sway: 0.35 });
+    const px = P.x + dx;
+    const pz = bz + dz;
+    solid.cyl(0.2, 0.15, 0.3, 9, 0xc57a52, px, y + 0.15, pz);
+    solid.ico(0.22, 1, 0x5d9150, px, y + 0.38, pz, { sy: 0.8 });
+    foliage.ico(0.09, 0, col, px - 0.06, y + 0.52, pz + 0.05, { sway: 0.35 });
+    foliage.ico(0.08, 0, 0xfff4de, px + 0.09, y + 0.5, pz - 0.01, { sway: 0.35 });
+    colliders.push({ type: 'circle', x: px, z: pz, r: 0.16 });
   }
 }
 
